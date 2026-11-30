@@ -122,7 +122,7 @@
       card.dataset.field = member.professional_field; card.dataset.generation = member.generation;
       card.dataset.location = [member.city, member.country].filter(Boolean).join(', ');
       card.dataset.search = [member.display_name, member.generation, member.professional_field, member.field_of_study, card.dataset.location, member.bio, member.networking_interests].filter(Boolean).join(' ').toLocaleLowerCase();
-      if (member.photo && /^\/api\/photos\/[a-f0-9-]+$/.test(member.photo)) {
+      if (member.photo && /^\/api\/photos\/[a-f0-9-]+(?:\?v=[a-f0-9-]+)?$/.test(member.photo)) {
         var photo = document.createElement('img'); photo.src = origin + member.photo; photo.alt = 'Profile photo of ' + member.display_name;
         photo.className = 'alumni-photo'; photo.width = 300; photo.height = 300; photo.loading = 'lazy'; photo.decoding = 'async';
         var photoLink = document.createElement('a'); photoLink.href = profileUrl; photoLink.setAttribute('aria-label', 'View ' + member.display_name + ' profile'); photoLink.append(photo); card.append(photoLink);
