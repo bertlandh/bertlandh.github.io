@@ -18,3 +18,21 @@
 @media(prefers-reduced-motion:reduce){.nav-panel{animation:none}.nav-trigger>span,.nav-trigger:after,.nav-direct:after,.panel-links a,.panel-links strong span,.social-card,.post-image img{transition:none}.social-card:hover,.social-card:focus-within,.social-card:hover .post-image img,.panel-links a:hover,.panel-links a:focus-visible{transform:none}}
 @media(max-width:700px){.chapter-section{grid-template-columns:minmax(0,1fr)}.chapter-mark,.chapter-copy{min-width:0}.chapter-mark>span{font-size:clamp(2.75rem,12vw,4.25rem)}}
 /* Bridge the space between desktop triggers and their panels. */ @media(min-width:701px){.nav-group{padding-block:24px;margin-block:-24px}}
+
+/* Selected Connection: directory and reviewed profile drafts. */
+.directory-filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:18px;margin:32px 0 20px}
+.directory-filters label,.profile-fields label,#alumni-profile-form>label{display:block;font-size:.95rem;line-height:1.5;font-weight:600}
+.directory-filters input,.directory-filters select,#alumni-profile-form input:not([type=checkbox]),#alumni-profile-form textarea{display:block;width:100%;max-width:100%;padding:13px 14px;margin-top:8px;background:#fff;color:#171717;border:1px solid #8d8d8d;border-radius:8px;font:inherit;min-height:48px}
+.directory-filters select{padding-right:28px}
+.directory-count{font-size:.95rem}.alumni-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.alumni-card{min-width:0;border:1px solid #d8d0d0;padding:28px;border-radius:16px;background:#fff;overflow-wrap:anywhere}.alumni-card h3{font-size:1.6rem}.alumni-card .small{font-size:.9rem}
+.directory-empty{padding:35px;background:#f7eeee;border:1px solid #e0d2d2;border-radius:18px}.directory-empty h3{font-size:1.6rem}.directory-no-results{padding:24px;background:#f7eeee}
+.profile-submission{background:#f7f4f4;border-block:1px solid #e0d2d2}.submission-explainer{padding:26px;border-left:4px solid #b31627;background:#fff;margin-bottom:32px}.submission-explainer p{font-size:1rem;line-height:1.6}
+#alumni-profile-form{max-width:900px}.profile-fields{display:grid;grid-template-columns:1fr 1fr;gap:22px}#alumni-profile-form>label{margin-block:22px}#alumni-profile-form textarea{resize:vertical}#alumni-profile-form .small{font-size:.9rem;line-height:1.6;max-width:80ch}
+#alumni-profile-form .consent-row{display:flex;align-items:flex-start;gap:12px;font-size:1rem;font-weight:400}#alumni-profile-form .consent-row input{width:22px;height:22px;flex-shrink:0;margin-top:3px;accent-color:#b31627}
+.draft-result{max-width:900px;margin-top:36px;padding:30px;background:#fff;border:1px solid #cdbbbb;border-radius:15px}.draft-result h3{font-size:1.65rem}.draft-result pre{white-space:pre-wrap;overflow-wrap:anywhere;font: .95rem/1.65 Arial,sans-serif;background:#f6f5f5;padding:20px;border-radius:9px}.draft-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:25px}.draft-actions .secondary{background:#fff;border:1px solid #b31627;color:#8b1020}
+#profile-error{color:#8b1020;font-weight:700}.profile-submission :focus-visible,.directory-filters :focus-visible{outline:3px solid #b31627;outline-offset:3px}
+.alumni-card[hidden],.directory-filters[hidden],.directory-no-results[hidden],.directory-empty[hidden],.draft-result[hidden],#profile-share[hidden]{display:none!important}
+@media(max-width:1050px){.directory-filters{grid-template-columns:1fr 1fr}.alumni-grid{grid-template-columns:1fr 1fr}.reviewbar .wrap{gap:12px;flex-wrap:wrap}}
+@media(max-width:700px){.directory-filters,.profile-fields,.alumni-grid{grid-template-columns:minmax(0,1fr)}.directory-empty,.submission-explainer,.draft-result{padding:24px}.draft-actions{flex-direction:column;align-items:stretch}.draft-actions .button{text-align:center;justify-content:center}.community-hero{overflow-wrap:break-word}.profile-submission .section-heading p{font-size:1rem}}
+
+.alumni-photo{display:block;width:100%;height:220px;object-fit:cover;border-radius:10px;margin-bottom:22px}
