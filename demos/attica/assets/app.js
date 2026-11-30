@@ -116,17 +116,24 @@
     if (!Array.isArray(data.profiles)) throw new Error('Invalid directory response');
     grid.replaceChildren();
     data.profiles.forEach(function (member) {
+      if (!/^[a-f0-9-]{36}$/.test(member.id)) return;
+      var profileUrl = origin + '/profiles/' + member.id;
       var card = document.createElement('article'); card.className = 'alumni-card'; card.dataset.alumniCard = '';
       card.dataset.field = member.professional_field; card.dataset.generation = member.generation;
       card.dataset.location = [member.city, member.country].filter(Boolean).join(', ');
+      card.dataset.search = [member.display_name, member.generation, member.professional_field, member.field_of_study, card.dataset.location, member.bio, member.networking_interests].filter(Boolean).join(' ').toLocaleLowerCase();
       if (member.photo && /^\/api\/photos\/[a-f0-9-]+$/.test(member.photo)) {
         var photo = document.createElement('img'); photo.src = origin + member.photo; photo.alt = 'Profile photo of ' + member.display_name;
-        photo.className = 'alumni-photo'; photo.width = 300; photo.height = 300; photo.loading = 'lazy'; photo.decoding = 'async'; card.append(photo);
+        photo.className = 'alumni-photo'; photo.width = 300; photo.height = 300; photo.loading = 'lazy'; photo.decoding = 'async';
+        var photoLink = document.createElement('a'); photoLink.href = profileUrl; photoLink.setAttribute('aria-label', 'View ' + member.display_name + ' profile'); photoLink.append(photo); card.append(photoLink);
       }
-      text(card, 'p', member.generation, 'eyebrow'); text(card, 'h3', member.display_name);
+      text(card, 'p', member.generation, 'eyebrow');
+      var heading = document.createElement('h3'), nameLink = document.createElement('a'); nameLink.href = profileUrl; nameLink.textContent = member.display_name; heading.append(nameLink); card.append(heading);
       var profession = document.createElement('p'); text(profession, 'strong', member.professional_field); card.append(profession);
       text(card, 'p', member.field_of_study ? 'Field of study: ' + member.field_of_study : '');
-      text(card, 'p', card.dataset.location); text(card, 'p', member.bio); text(card, 'p', member.networking_interests, 'small');
+      text(card, 'p', card.dataset.location);
+      text(card, 'p', member.bio && member.bio.length > 180 ? member.bio.slice(0,180).trimEnd() + '…' : member.bio);
+      var viewLink = document.createElement('a'); viewLink.className = 'button profile-view'; viewLink.href = profileUrl; viewLink.textContent = 'View profile'; viewLink.setAttribute('aria-label', 'View profile: ' + member.display_name); card.append(viewLink);
       grid.append(card);
     });
   } catch (error) {
@@ -148,7 +155,7 @@
   function filter() {
     var query = search.value.trim().toLocaleLowerCase(), visible = 0;
     cards.forEach(function (card) {
-      var matches = (!query || card.textContent.toLocaleLowerCase().includes(query)) &&
+      var matches = (!query || card.dataset.search.includes(query)) &&
         (!field.value || card.dataset.field === field.value) && (!generation.value || card.dataset.generation === generation.value) &&
         (!locationFilter.value || card.dataset.location.toLocaleLowerCase().includes(locationFilter.value.toLocaleLowerCase()));
       card.hidden = !matches; if (matches) visible++;
