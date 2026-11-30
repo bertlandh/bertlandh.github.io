@@ -259,3 +259,19 @@ stale browser caches. LearnTech's root favicon and navigation are unchanged.
 The mobile toolbar now follows LearnTech's behaviour: hide after downward scroll,
 return on upward scroll/top, stay visible for an open menu or keyboard interaction.
 The existing bottom space stays reserved to avoid content jumps and obscured footers.
+
+
+## Krishna brand and cage update - 30 November 2026
+- Homepage and footer use "A lot more joy when pets become family" and
+  "Peace of nature, peace for the family" from the supplied brand artwork.
+- Public artwork is cropped above the placeholder US phone/email/street address;
+  no placeholder contact details or Ltd company claim is introduced.
+- Three new editorial gallery photos show two views of doves and standard cage
+  units. These photos do not establish availability or identify a listed pair.
+- Standard cage dimensions supplied: 2 ft long x 1.5 ft wide x 1.5 ft high,
+  approximately 61 x 46 x 46 cm. Confirm usable space, mesh finish/spacing,
+  species suitability and price with Krishna before any sale.
+- Private material-cost and production calculations are not selling prices or
+  stock guarantees and are omitted. No egg batch, purpose, price or volume added.
+- Confirmed partner numbers, pickup by arrangement, bird favicon and mobile
+  hide-on-scroll menu remain. launch_ready stays false; indexing remains off.

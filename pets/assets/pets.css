@@ -21,3 +21,13 @@
 
 .person-photo{width:160px;height:160px;object-fit:cover;object-position:50% 10%;border-radius:50%;border:4px solid var(--paper);margin-bottom:1.5rem}.personal-card .person-photo{margin-inline:auto}.person-card .person-photo{width:120px;height:120px}
 @media(max-width:760px){.mobile-nav-ready .mobile-toolbar{transition:transform .2s ease}.mobile-nav-ready .mobile-toolbar.is-hidden-by-scroll{transform:translateY(calc(100% + 16px));pointer-events:none}}
+
+/* Partner brand artwork and standard cage details, November 2026. */
+.hero-photo.family-artwork{border-radius:22px;background:#fff;overflow:hidden;min-height:0;align-self:center}
+.hero-photo.family-artwork img{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;filter:none}
+.hero-photo.family-artwork figcaption{position:static;padding:18px 22px;color:#365139;background:#f4f7ee;font-size:1rem;text-align:center}
+.partner-update figure{margin:0}.partner-update .photo-grid{margin-bottom:28px}
+.cage-specification{margin-block:48px;padding:30px;border:1px solid #cad8ca;border-radius:18px;background:#f4f7ee}
+.cage-specification figure{max-width:420px;margin:26px 0}.cage-specification img{display:block;width:100%;height:auto;border-radius:14px}
+.cage-specification figcaption{font-size:.9rem;line-height:1.5;margin-top:10px}
+@media(max-width:760px){.hero-copy h1{font-size:clamp(2.4rem,10vw,3.4rem)}.cage-specification{padding:22px}.hero-photo.family-artwork{min-height:0}}

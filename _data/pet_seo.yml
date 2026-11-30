@@ -1,7 +1,7 @@
 {
   "/pets/": {
     "title": "Birds, Pets & Cages in Jamaica",
-    "description": "Explore PrettiPetz in Jamaica: bird pair-price guides, pet and cage photos, care information, and direct enquiries with Bertland Hope and Krishna Baddaloo.",
+    "description": "PrettiPetz in Jamaica: a lot more joy when pets become family. Explore partner-supplied bird photos, standard cage dimensions, care information and direct enquiries.",
     "kind": "home"
   },
   "/pets/catalogue/": {
@@ -21,7 +21,7 @@
   },
   "/pets/cages/": {
     "title": "Bird Cages & Pet Housing in Jamaica",
-    "description": "View partner-supplied cage photos and ask PrettiPetz about bird housing in Jamaica. Confirm dimensions, suitability, prices and collection before buying.",
+    "description": "Explore PrettiPetz standard cage units: 2 ft long by 1.5 ft wide by 1.5 ft high. See partner photos and confirm species suitability, price and pickup in Jamaica.",
     "kind": "cages"
   },
   "/pets/gallery/": {

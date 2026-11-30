@@ -14,4 +14,7 @@ analytics_measurement_id: ""
 public_origin: ""
 policies_approved: false
 tagline: "Pets & Cages"
-asset_version: "20261119-scroll-cards"
+asset_version: "20261130-family-cages"
+
+family_tagline: "A lot more joy when pets become family."
+nature_tagline: "Peace of nature, peace for the family."

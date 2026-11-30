@@ -131,6 +131,39 @@
       "alt": "Birds perched on branches beside the aviary mesh",
       "thumb": "/pets/assets/gallery/birds-on-branches-thumb.webp",
       "thumb_width": 525
+    },
+    {
+      "output": "doves-together-at-perch.webp",
+      "width": 787,
+      "height": 1400,
+      "bytes": 81832,
+      "caption": "Doves together at a perch",
+      "src": "/pets/assets/gallery/doves-together-at-perch.webp",
+      "alt": "Two small doves resting together on a branch behind aviary mesh",
+      "thumb": "/pets/assets/gallery/doves-together-at-perch-thumb.webp",
+      "thumb_width": 394
+    },
+    {
+      "output": "doves-in-aviary-close-view.webp",
+      "width": 787,
+      "height": 1400,
+      "bytes": 79904,
+      "caption": "A closer look at the doves",
+      "src": "/pets/assets/gallery/doves-in-aviary-close-view.webp",
+      "alt": "Two small doves seen from the front on a wooden aviary perch",
+      "thumb": "/pets/assets/gallery/doves-in-aviary-close-view-thumb.webp",
+      "thumb_width": 394
+    },
+    {
+      "output": "standard-mesh-cage-units.webp",
+      "width": 787,
+      "height": 1400,
+      "bytes": 160272,
+      "caption": "Standard mesh cage units",
+      "src": "/pets/assets/gallery/standard-mesh-cage-units.webp",
+      "alt": "Blue and unpainted mesh cage units stacked on a tiled floor",
+      "thumb": "/pets/assets/gallery/standard-mesh-cage-units-thumb.webp",
+      "thumb_width": 394
     }
   ],
   "videos": [
