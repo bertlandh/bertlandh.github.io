@@ -7,8 +7,8 @@
   <meta name="description" content="Geo-Logical Jamaica provides geological surveys, environmental assessments and quarry development advice. Explore services and request a project quote.">
   <meta name="robots" content="noindex">
   <link rel="icon" type="image/png" href="assets/logo.png">
-  <link rel="stylesheet" href="styles.css">
-  <script src="quarry.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=logo-animation">
+  <script src="logo-motion.js" defer></script>
 </head>
 <body>
   <a class="skip button" href="#main">Skip to content</a>
@@ -24,11 +24,11 @@
       <p>Geological surveys, environmental assessments and quarry development advice for projects across Jamaica.</p>
       <div class="actions"><a class="button accent" href="services.html">Explore services <span aria-hidden="true">↗</span></a><a class="hero-quote" href="quote.html">Request a quote <span aria-hidden="true">→</span></a></div>
     </div>
-    <figure class="quarry-scene">
-      <figcaption>Quarry excavation</figcaption>
-      <canvas width="720" height="490" aria-hidden="true" hidden></canvas>
-      <button class="motion-control" type="button" aria-label="Play quarry animation" data-playing="false" hidden><span aria-hidden="true"></span></button>
-    </figure>
+    <div class="logo-scene">
+      <img class="logo-still" src="assets/logo-animation-poster.jpg" width="640" height="640" alt="Geo-Logical Jamaica">
+      <video src="assets/logo-animation.mp4" width="1080" height="1080" preload="none" muted playsinline aria-hidden="true" hidden></video>
+      <button class="motion-control" type="button" aria-label="Play logo animation" data-playing="false" hidden><span aria-hidden="true"></span></button>
+    </div>
   </div>
 </section>
 <section class="wrap section"><div class="section-heading"><h2>Find the right service</h2><a href="services.html">View all services <span aria-hidden="true">↗</span></a></div><div class="service-grid">

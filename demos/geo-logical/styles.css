@@ -71,23 +71,20 @@ nav a:hover, nav [aria-current="page"]:not(.button) { text-decoration: underline
   line-height: .79; letter-spacing: -.021em; text-transform: uppercase;
 }
 .hero h1 span { color: var(--clay); }
-.eyebrow, figcaption, .role { font: 650 .72rem/1.4 ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; }
+.eyebrow, .role { font: 650 .72rem/1.4 ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; }
 .eyebrow { color: var(--light-blue); margin-bottom: 1.55rem; }
 .hero-copy > p:not(.eyebrow) { max-width: 33ch; color: #d5e1f5; font-size: clamp(1rem, 1.5vw, 1.23rem); margin-top: 1.8rem; }
 .actions { gap: .65rem 1.25rem; margin-top: 1.55rem; }
 .hero-quote { display: inline-flex; align-items: center; gap: .6rem; min-height: 48px; color: #fff; font-weight: 650; }
 .hero .accent { background: #d5e2ff; color: var(--navy); }
 .hero .accent:hover { background: white; }
-.quarry-scene {
-  position: relative; isolation: isolate; display: flex; align-items: end; justify-content: space-between; min-width: 0;
-  min-height: 30rem; overflow: hidden; padding: 1rem; gap: 1rem; border: 1px solid #9cb5df66;
-  background: linear-gradient(180deg, #112d4622 22%, #10284c88 65%, #07182fee), url("assets/quarry.jpg") 56% 52% / cover;
+.logo-scene {
+  position: relative; min-height: 30rem; overflow: hidden;
+  background: #fdfdfd; border: 1px solid #9cb5df66;
 }
-.quarry-scene::before { position: absolute; z-index: -1; inset: .65rem; border: 1px solid #e2eeff40; content: ""; pointer-events: none; }
-.quarry-scene canvas { position: absolute; z-index: -1; inset: auto .7rem 2.1rem auto; width: min(95%, 41rem); height: auto; pointer-events: none; }
-.quarry-scene figcaption { color: white; align-self: end; padding: 0 0 .45rem .35rem; }
+.logo-scene img, .logo-scene video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .motion-control {
-  flex: 0 0 44px; width: 44px; height: 44px; display: grid; place-items: center;
+  position: absolute; right: 1rem; bottom: 1rem; width: 44px; height: 44px; display: grid; place-items: center;
   background: #092449db; color: white; border: 1px solid #d6e5ffb3; border-radius: 50%; cursor: pointer;
 }
 .motion-control:hover { background: var(--blue); }
@@ -154,7 +151,7 @@ footer nav a { color: #dce8ff; }
 }
 @media (max-width: 62rem) {
   .wrap { width: calc(100% - 3rem); }
-  .quarry-scene { min-height: 25rem; }
+  .logo-scene { min-height: 25rem; }
   .service-card > div { grid-template-columns: 1fr auto; }
   .service-card p { grid-column: 1; grid-row: 2; }
   .service-actions { grid-column: 2; grid-row: 1 / 3; }
@@ -165,7 +162,7 @@ footer nav a { color: #dce8ff; }
   .hero h1 { font-size: clamp(4.25rem, 18vw, 7.75rem); }
   .hero-copy { padding-block: .4rem 0; }
   .hero-copy > p:not(.eyebrow) { margin-top: 1.2rem; }
-  .quarry-scene { min-height: clamp(13rem, 55vw, 23rem); }
+  .logo-scene { min-height: clamp(13rem, 90vw, 25rem); }
   .quote-layout .form-panel { border-top: 0; }
   .quote-layout aside p { margin-block: .4rem .55rem; }
   .service-grid:has(.profile) { grid-template-columns: 1fr; }
@@ -179,8 +176,7 @@ footer nav a { color: #dce8ff; }
   .header-inner .button { padding-inline: .65rem; min-height: 44px; }
   .eyebrow { margin-bottom: 1rem; }
   .hero-layout { padding-block: 1.45rem; }
-  .quarry-scene { padding: .65rem; }
-  .quarry-scene figcaption { font-size: .65rem; }
+  .motion-control { right: .65rem; bottom: .65rem; }
   .service-card { grid-template-columns: minmax(0,1fr) minmax(0,1.6fr); gap: .8rem; align-items: start; }
   .service-card > div, .field-row { grid-template-columns: 1fr; gap: .28rem; }
   .service-card p, .service-actions { grid-column: auto; grid-row: auto; }
