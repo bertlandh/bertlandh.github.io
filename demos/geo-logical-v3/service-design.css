@@ -1,0 +1,115 @@
+.hero-quarry {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 49%;
+  opacity: .36;
+  mix-blend-mode: luminosity;
+  mask-image: linear-gradient(180deg, transparent, #000 32%, #000 93%);
+}
+.project-hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 48% 47%, #071735d4, #091a3c70 54%, #081a4200 82%), linear-gradient(180deg, #06122b45, #1645845c 84%, #111e44);
+}
+.explorer-layout {
+  grid-template-columns: 1.08fr minmax(0, .92fr);
+  gap: clamp(1.4rem, 4vw, 4rem);
+  align-items: start;
+}
+.explorer-content { grid-column: 2; grid-row: 1; }
+.explorer-content h2 { max-width: 14ch; }
+.explorer-lead { margin-block: .6rem 1.25rem; color: #d9e7ff; }
+.explorer-directory {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 44px;
+  margin-top: .6rem;
+  color: #e5f1ff;
+  font-weight: 700;
+}
+.explorer-layout .site-image {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: stretch;
+  min-height: 26rem;
+}
+.service-hero, .directory-hero {
+  background:
+    radial-gradient(ellipse at 85% 22%, #2858a9, transparent 62%),
+    linear-gradient(125deg, #081735 14%, #102d62 79%, #132952);
+  color: #f1f6ff;
+}
+.service-hero-layout, .directory-hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 5rem);
+  padding-block: calc(var(--header-space) + clamp(1.8rem, 3.8vw, 4rem)) clamp(2.5rem, 5vw, 5rem);
+}
+.service-hero h1, .directory-hero h1 { font-size: clamp(3.05rem, 5.6vw, 6rem); text-wrap: balance; }
+.service-hero-copy > p, .directory-hero-layout p {
+  max-width: 35ch;
+  margin-top: 1.15rem;
+  color: #e0ecff;
+  font-size: clamp(1rem, 1.75vw, 1.26rem);
+}
+.service-hero .back-link { margin: 0 0 .65rem; color: #d7e8ff; }
+.service-hero .accent { background: #dfecff; color: #11264d; }
+.service-hero .accent:hover { background: #fff; }
+.service-scope-link { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; color: #e8f2ff; font-weight: 650; }
+.directory-hero .service-scope-link { margin-top: .8rem; }
+.service-hero :focus-visible, .directory-hero :focus-visible { outline-color: #e3eeff; }
+.service-photo {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 1.42;
+  overflow: clip;
+  border-radius: 1.15rem;
+  background: #193963;
+  box-shadow: 0 25px 60px #030d2799;
+}
+.service-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(145deg, #9dbcf613 42%, #06172b5e);
+  box-shadow: inset 0 0 0 1px #cce0ff45;
+  border-radius: inherit;
+}
+.service-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.service-photo--portrait img { object-position: 50% 43%; }
+.service-photo--field img { object-position: 53% 49%; }
+.service-photo--rock img { object-position: 66% 47%; }
+.directory-photo { aspect-ratio: 1.85; }
+.service-scope { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,.85fr); gap: clamp(1.5rem,5vw,5.5rem); align-items: start; }
+.service-scope h2 { font-size: clamp(1.55rem,3vw,2.45rem); }
+.service-scope p { max-width: 55ch; margin-top: .65rem; }
+.service-scope-main section { padding: 1.1rem 0 1.3rem; border-bottom: 1px solid #bccfed; }
+.service-scope-main section:first-child { border-top: 1px solid #bccfed; }
+.service-brief {
+  border-radius: 1rem;
+  border: 1px solid #bbceed;
+  background: radial-gradient(ellipse at 75% 15%, #d5e5ff, transparent 60%), #f7fbff;
+  padding: clamp(1.15rem, 3vw, 2.4rem);
+  box-shadow: 0 12px 34px #203e8217;
+}
+.service-brief .button { margin-top: 1.2rem; }
+@media (max-width: 45rem) {
+  .explorer-layout, .service-hero-layout, .directory-hero-layout, .service-scope { grid-template-columns: 1fr; }
+  .explorer-content, .explorer-layout .site-image { grid-area: auto; }
+  .explorer-layout .site-image { min-height: clamp(15rem, 60vw, 22rem); }
+  .service-hero-layout, .directory-hero-layout { gap: 1.3rem; }
+  .service-hero h1, .directory-hero h1 { font-size: clamp(2.65rem, 10vw, 4.8rem); }
+  .service-photo { aspect-ratio: 1.52; }
+}
