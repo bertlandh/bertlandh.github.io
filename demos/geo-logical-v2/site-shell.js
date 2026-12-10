@@ -1,82 +1,127 @@
 const header = document.querySelector('[data-site-header]');
 const root = document.documentElement;
-const menu = header.querySelector('.service-menu');
-const trigger = menu.querySelector('summary');
+const desktopNav = header.querySelector('.primary-nav');
+const menus = [...desktopNav.querySelectorAll('.service-menu')];
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
-
-let readingFrame = 0;
+const desktopLayout = matchMedia('(min-width: 53.001rem)');
+const mobileButton = header.querySelector('.mobile-menu-button');
+const drawer = header.querySelector('.mobile-drawer');
+let openMenu = null;
+let pinnedMenu = null;
 let closeTimer = 0;
-let hoverOpened = false;
+let readingFrame = 0;
+let restoringFocus = false;
 
 function updateReadingState() {
   readingFrame = 0;
-  const remaining = root.scrollHeight - root.clientHeight;
-  const progress = remaining > 0 ? Math.max(0, Math.min(1, scrollY / remaining)) : 0;
+  const scrollable = root.scrollHeight - root.clientHeight;
+  const progress = scrollable > 0 ? Math.max(0, Math.min(1, scrollY / scrollable)) : 0;
   header.style.setProperty('--reading-progress', progress);
-  header.classList.toggle('is-scrolled', scrollY > 16);
+  header.classList.toggle('is-scrolled', scrollY > 14);
 }
 
 function scheduleReadingState() {
   if (!readingFrame) readingFrame = requestAnimationFrame(updateReadingState);
 }
 
-function closeMenu(restoreFocus = false) {
+function showMenu(menu) {
   clearTimeout(closeTimer);
-  menu.open = false;
-  hoverOpened = false;
-  if (restoreFocus) trigger.focus({ preventScroll: true });
+  menus.forEach(item => { item.open = item === menu; });
+  openMenu = menu;
 }
 
-const sizeObserver = new ResizeObserver(([entry]) => {
-  root.style.setProperty('--site-header-height', entry.target.getBoundingClientRect().height + 'px');
-  scheduleReadingState();
-});
-sizeObserver.observe(header);
+function closeMenu(restoreFocus = false) {
+  const trigger = openMenu?.querySelector('summary');
+  pinnedMenu = null;
+  showMenu(null);
+  if (restoreFocus && trigger) {
+    restoringFocus = true;
+    trigger.focus({ preventScroll: true });
+    restoringFocus = false;
+  }
+}
+
 window.addEventListener('scroll', scheduleReadingState, { passive: true });
 window.addEventListener('resize', scheduleReadingState);
 window.addEventListener('pageshow', scheduleReadingState);
 document.fonts?.ready.then(scheduleReadingState);
 updateReadingState();
 
-menu.addEventListener('pointerenter', event => {
-  if (!finePointer.matches || event.pointerType !== 'mouse') return;
-  clearTimeout(closeTimer);
-  if (!menu.open) {
-    hoverOpened = true;
-    menu.open = true;
-  }
-});
+for (const menu of menus) {
+  const trigger = menu.querySelector('summary');
+  menu.addEventListener('pointerenter', event => {
+    if (event.pointerType !== 'mouse' || !finePointer.matches) return;
+    if (pinnedMenu !== menu) pinnedMenu = null;
+    showMenu(menu);
+  });
 
-menu.addEventListener('pointerleave', event => {
-  if (!hoverOpened || event.pointerType !== 'mouse') return;
-  closeTimer = setTimeout(() => {
-    if (hoverOpened && !menu.contains(document.activeElement)) closeMenu();
-  }, 180);
-});
+  menu.addEventListener('pointerleave', event => {
+    if (event.pointerType !== 'mouse' || pinnedMenu === menu) return;
+    closeTimer = setTimeout(() => {
+      if (openMenu === menu && !menu.contains(document.activeElement)) closeMenu();
+    }, 170);
+  });
 
-trigger.addEventListener('click', event => {
-  if (hoverOpened && menu.open && event.detail > 0) {
+  trigger.addEventListener('focus', () => {
+    if (restoringFocus || !desktopLayout.matches) return;
+    if (pinnedMenu !== menu) pinnedMenu = null;
+    showMenu(menu);
+  });
+
+  trigger.addEventListener('click', event => {
     event.preventDefault();
-    hoverOpened = false;
-    clearTimeout(closeTimer);
-  }
-});
+    if (pinnedMenu === menu) closeMenu();
+    else {
+      pinnedMenu = menu;
+      showMenu(menu);
+    }
+  });
+}
 
-menu.addEventListener('toggle', () => {
-  if (!menu.open) hoverOpened = false;
-});
-
-menu.addEventListener('focusout', event => {
-  if (event.relatedTarget && !menu.contains(event.relatedTarget)) closeMenu();
+desktopNav.addEventListener('focusout', event => {
+  if (event.relatedTarget && !desktopNav.contains(event.relatedTarget)) closeMenu();
 });
 
 document.addEventListener('pointerdown', event => {
-  if (menu.open && !menu.contains(event.target)) closeMenu();
+  if (openMenu && !openMenu.contains(event.target)) closeMenu();
 });
 
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && menu.open) {
+  if (event.key === 'Escape' && openMenu && !drawer.open) {
     event.preventDefault();
-    closeMenu(menu.contains(document.activeElement));
+    closeMenu(openMenu.contains(document.activeElement));
   }
 });
+
+mobileButton.hidden = false;
+mobileButton.addEventListener('click', () => {
+  closeMenu();
+  drawer.showModal();
+  mobileButton.setAttribute('aria-expanded', 'true');
+});
+
+drawer.addEventListener('close', () => {
+  mobileButton.setAttribute('aria-expanded', 'false');
+  if (!desktopLayout.matches) mobileButton.focus({ preventScroll: true });
+});
+
+drawer.addEventListener('click', event => {
+  if (event.target === drawer || event.target.closest('a[href]')) drawer.close();
+});
+
+desktopLayout.addEventListener('change', () => {
+  closeMenu();
+  if (desktopLayout.matches && drawer.open) drawer.close();
+});
+
+function openProjectFromHash() {
+  const id = location.hash.slice(1);
+  const item = document.getElementById(id);
+  if (item?.matches('.topics details')) {
+    item.open = true;
+    item.scrollIntoView({ block: 'start' });
+  }
+}
+
+window.addEventListener('hashchange', openProjectFromHash);
+openProjectFromHash();
