@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Request a quote | Geo-Logical Jamaica</title>
+  <meta name="description" content="Explore Geo-Logical Jamaica’s quote request preview. Choose a geological, environmental or quarry service and prepare your project brief.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="fielddesk.css">
+  <script src="quote.js" defer></script>
+</head>
+<body>
+  <a class="skip button" href="#main">Skip to content</a>
+  <header class="site-header"><div class="wrap header-inner">
+  <a class="brand" href="index.html"><img src="assets/logo.png" width="46" height="48" alt=""> <span>Geo-Logical <small>JAMAICA LIMITED</small></span></a>
+  <nav aria-label="Main"><a href="services.html">Services</a><a href="team.html">Our team</a><a class="button accent" href="quote.html" aria-current="page">Request a quote</a></nav>
+</div></header>
+  <main id="main" tabindex="-1">
+    <section class="subhero quote-heading"><div class="wrap"><h1>Request a quote</h1><p>Tell us what you’re working on and where the project is based.</p></div></section>
+<section class="wrap section quote-layout" aria-label="Quote request">
+  <aside><h2>Project brief</h2><p>Include any deadlines or permit requirements you already know.</p><p id="preview">Prototype. Submissions are simulated.</p><p>To contact the company directly, email <a href="mailto:admin@geo-logical.com">admin@geo-logical.com</a>.</p><a href="privacy.html">Preview privacy</a></aside>
+  <div class="form-panel">
+    <form id="quote-form" aria-describedby="preview" hidden>
+      <label for="service">Service</label><select id="service" name="service" required><option value="">Choose a service</option><option value="surveys">Geological surveys</option><option value="assessments">Environmental assessments</option><option value="development">Land development consulting</option><option value="reporting">Data analysis and reporting</option><option value="partnerships">Customised client partnerships</option><option value="aggregate">Aggregate export quality control</option><option value="unsure">Help me choose</option></select>
+      <div class="field-row"><div><label for="name">Name</label><input id="name" name="name" autocomplete="name" maxlength="100" required></div><div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required></div></div>
+      <label for="location">Project location</label><input id="location" name="location" maxlength="160" placeholder="Town or parish" required>
+      <label for="brief">Project details</label><textarea id="brief" name="brief" rows="4" maxlength="2000" required></textarea>
+      <button class="button accent" type="submit">Submit quote request</button>
+    </form>
+    <noscript><p>Enable JavaScript to try the simulated quote form.</p></noscript>
+    <div id="confirmation" hidden><h2 id="confirmation-title" tabindex="-1">Quote request preview complete</h2><p>Selected service: <strong id="confirmed-service"></strong>.</p><p>No request was sent.</p><button class="button outline" id="restart" type="button">Start another request</button></div>
+  </div>
+</section>
+  </main>
+  <footer><div class="wrap footer-inner"><span>Geo-Logical Jamaica Limited</span><nav aria-label="Footer"><a href="services.html">Services</a><a href="team.html">Our team</a><a href="privacy.html">Privacy statement</a></nav></div></footer>
+</body>
+</html>
