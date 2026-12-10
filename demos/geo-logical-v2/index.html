@@ -8,8 +8,9 @@
   <meta name="robots" content="noindex">
   <link rel="icon" type="image/png" href="assets/logo.png">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="fielddesk.css">
+  <link rel="stylesheet" href="fielddesk.css?v=blue-glass">
   <script src="logo-motion.js" defer></script>
+  <script src="scroll-motion.js" defer></script>
 </head>
 <body>
   <a class="skip button" href="#main">Skip to content</a>
@@ -18,7 +19,7 @@
     <nav aria-label="Main"><a href="services.html">Services</a><a href="team.html">Our team</a><a class="button accent" href="quote.html">Request a quote <span aria-hidden="true">↗</span></a></nav>
   </div></header>
   <main id="main" tabindex="-1">
-    <section class="project-hero"><div class="wrap project-intro">
+    <section class="project-hero"><div class="hero-contours" aria-hidden="true"></div><div class="wrap project-intro">
       <p class="eyebrow">Geological &amp; environmental consulting · Jamaica</p>
       <h1>Plan your project<br>from the <em>ground up.</em></h1>
       <p class="project-lead">Find the right support for a site, permit or quarry project and start your quote in a few steps.</p>
@@ -40,10 +41,10 @@
       <a class="browse-link" href="services.html">Browse all six services <span aria-hidden="true">↗</span></a>
     </div></section>
 
-    <section class="section wrap explorer" aria-labelledby="explorer-heading">
+    <section class="explorer-band" aria-labelledby="explorer-heading"><div class="section wrap explorer">
       <div class="section-heading"><div><h2 id="explorer-heading">What are you working on?</h2><p>Explore the work that fits your project.</p></div><a href="services.html">Full service directory <span aria-hidden="true">↗</span></a></div>
       <div class="explorer-layout">
-        <div class="topics">
+        <div class="topics" data-reveal>
           <details name="projects" open>
             <summary>Assessing a site</summary>
             <p>Understand ground conditions and possible environmental impacts before you advance.</p>
@@ -63,13 +64,13 @@
             <a href="aggregate.html">Aggregate export quality control <span aria-hidden="true">↗</span></a>
           </details>
         </div>
-        <figure class="site-image"><img src="assets/quarry.jpg" alt="Terraced quarry with machinery working on the benches" width="1535" height="1024" loading="lazy"></figure>
+        <figure class="site-image" data-reveal><img src="assets/quarry.jpg" alt="Terraced quarry with machinery working on the benches" width="1535" height="1024" loading="lazy"><figcaption><a href="aggregate.html">Aggregate export quality control <span aria-hidden="true">↗</span></a></figcaption></figure>
       </div>
-    </section>
+    </div></section>
 
     <section class="team-band"><div class="wrap section team-layout">
-      <div><h2>Work with local specialists.</h2><p>Meet the Geo-Logical team behind the field geology, environmental assessment and quarry development work.</p><a class="button outline" href="team.html">Meet the team <span aria-hidden="true">↗</span></a></div>
-      <div class="logo-scene">
+      <div data-reveal><h2>Work with local specialists.</h2><p>Meet the Geo-Logical team behind the field geology, environmental assessment and quarry development work.</p><a class="button outline" href="team.html">Meet the team <span aria-hidden="true">↗</span></a></div>
+      <div class="logo-scene" data-reveal>
         <img class="logo-still" src="assets/logo-animation-poster.jpg" width="640" height="640" alt="Geo-Logical Jamaica" loading="lazy">
         <video src="assets/logo-animation.mp4" width="1080" height="1080" preload="none" muted playsinline aria-hidden="true" hidden></video>
         <button class="motion-control" type="button" aria-label="Play logo animation" data-playing="false" hidden><span aria-hidden="true"></span></button>
