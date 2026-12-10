@@ -9,18 +9,65 @@
   <link rel="icon" type="image/png" href="assets/logo.png">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="fielddesk.css?v=blue-glass">
+  <link rel="stylesheet" href="site-shell.css">
+  <script src="site-shell.js" defer></script>
 
 </head>
 <body>
   <a class="skip button" href="#main">Skip to content</a>
-  <header class="site-header"><div class="wrap header-inner">
-  <a class="brand" href="index.html"><img src="assets/logo.png" width="46" height="48" alt=""> <span>Geo-Logical <small>JAMAICA LIMITED</small></span></a>
-  <nav aria-label="Main"><a href="services.html">Services</a><a href="team.html">Our team</a><a class="button accent" href="quote.html">Request a quote</a></nav>
-</div></header>
+  <header class="site-header" data-site-header>
+  <div class="reading-progress" aria-hidden="true"><span></span></div>
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><img src="assets/logo.png" width="46" height="48" alt=""><span>Geo-Logical <small>JAMAICA LIMITED</small></span></a>
+    <nav class="primary-nav" aria-label="Main">
+      <details class="service-menu">
+        <summary>Services <span class="nav-chevron" aria-hidden="true"></span></summary>
+        <div class="service-menu-panel">
+          <div class="menu-intro"><p>Find the right expertise for your site, development or quarry.</p><a href="services.html">All services <span aria-hidden="true">↗</span></a></div>
+          <div class="menu-group"><p>Site assessments</p>
+<a href="surveys.html">Geological surveys</a>
+<a href="assessments.html" aria-current="page">Environmental assessments</a>
+</div>
+<div class="menu-group"><p>Development and reporting</p>
+<a href="development.html">Land development consulting</a>
+<a href="reporting.html">Data analysis and reporting</a>
+</div>
+<div class="menu-group"><p>Quarry operations</p>
+<a href="partnerships.html">Customised client partnerships</a>
+<a href="aggregate.html">Aggregate export quality control</a>
+</div>
+        </div>
+      </details>
+      <a href="team.html">Our team</a>
+      <a class="button accent" href="quote.html">Request a quote <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
   <main id="main" tabindex="-1">
     <section class="subhero"><div class="wrap"><a class="back-link" href="services.html">← All services</a><h1>Environmental assessments</h1><p>Identify environmental considerations early in project planning.</p><div class="actions"><a class="button accent" href="quote.html?service=assessments">Request a quote <span aria-hidden="true">↗</span></a></div></div></section>
 <section class="wrap section detail"><div class="prose"><h2>Who it’s for</h2><p>For projects preparing for environmental review or assessing potential impacts.</p><h2>What to discuss</h2><p>Discuss existing site conditions, nearby environmental features, potential impacts and the information needed for review.</p><h2>What to include in your request</h2><p>Share the project footprint, activity, project stage and any requirements from the reviewing authority.</p><a class="read-more" href="quote.html?service=assessments">Request a quote <span aria-hidden="true">↗</span></a></div><img src="assets/assessments.jpg" width="776" height="388" alt=""></section>
   </main>
-  <footer><div class="wrap footer-inner"><span>Geo-Logical Jamaica Limited</span><nav aria-label="Footer"><a href="services.html">Services</a><a href="team.html">Our team</a><a href="privacy.html">Privacy statement</a></nav></div></footer>
+  <footer class="site-footer">
+  <div class="wrap footer-content">
+    <div class="footer-identity">
+      <a class="brand" href="index.html"><img src="assets/logo.png" width="44" height="46" alt=""><span>Geo-Logical <small>JAMAICA LIMITED</small></span></a>
+      <p>Geological and environmental consulting for projects across Jamaica.</p>
+    </div>
+    <nav aria-label="Footer services"><p>Services</p>
+<a href="surveys.html">Geological surveys</a>
+<a href="assessments.html" aria-current="page">Environmental assessments</a>
+<a href="development.html">Land development consulting</a>
+<a href="reporting.html">Data analysis and reporting</a>
+<a href="partnerships.html">Customised client partnerships</a>
+<a href="aggregate.html">Aggregate export quality control</a>
+</nav>
+    <nav aria-label="Company"><p>Company</p>
+<a href="team.html">Our team</a>
+<a href="quote.html">Request a quote</a>
+<a href="privacy.html">Privacy statement</a>
+</nav>
+  </div>
+  <div class="wrap footer-bottom"><span>Geo-Logical Jamaica Limited</span><a href="#main">Back to top <span aria-hidden="true">↑</span></a></div>
+</footer>
 </body>
 </html>
