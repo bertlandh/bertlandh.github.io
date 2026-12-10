@@ -1,10 +1,13 @@
-.v3-hero { display: grid; align-content: end; min-height: min(56rem, 90svh); background: #081a3c; }
-.v3-hero .hero-quarry { opacity: 1; mix-blend-mode: normal; mask-image: none; object-position: 58% 51%; }
-.v3-hero::after { background: linear-gradient(90deg, #06142ceF 5%, #0b2049b5 50%, #091c4730 100%), linear-gradient(0deg, #071b42c9, transparent 54%); }
-.v3-hero-inner { padding-block: max(9rem, calc(var(--header-space) + 3rem)) clamp(2.5rem, 6vw, 5rem); }
-.v3-hero-inner .eyebrow { color: #d2e4ff; }
-.v3-hero h1 { font-size: clamp(3rem, 7.1vw, 7rem); line-height: .95; max-width: 13ch; text-wrap: balance; }
-.v3-hero-inner > p:not(.eyebrow) { max-width: 36ch; margin-top: 1.4rem; color: #e2edff; font-size: clamp(1rem,1.9vw,1.25rem); }
+.v3-hero { background: radial-gradient(ellipse at 91% 24%, #224f95, transparent 63%), linear-gradient(125deg, #071831, #102d61); }
+.v3-hero-inner {
+  display: grid; grid-template-columns: minmax(0,.82fr) minmax(0,1.18fr); align-items: center;
+  gap: clamp(1.5rem,4vw,4rem); padding-block: calc(var(--header-space) + clamp(2.1rem,4vw,4.5rem)) clamp(2.5rem,6vw,5rem);
+}
+.v3-hero-copy .eyebrow { color: #d2e4ff; }
+.v3-hero h1 { font-size: clamp(2.8rem,5.1vw,5.7rem); line-height: .98; max-width: 12ch; text-wrap: balance; }
+.v3-hero-copy > p:not(.eyebrow) { max-width: 36ch; margin-top: 1.35rem; color: #e2edff; font-size: clamp(1rem,1.75vw,1.2rem); }
+.v3-client-photo { border-radius: 1rem; overflow: hidden; background: #183665; box-shadow: 0 24px 55px #03112e80; }
+.v3-client-photo img { display: block; width: 100%; height: auto; }
 .v3-hero .accent { color: #10264a; background: #e3eeff; }
 .v3-hero .accent:hover { background: #fff; }
 .v3-link { min-height: 44px; display: inline-flex; align-items: center; gap: .45rem; color: #eef5ff; font-weight: 700; }
@@ -24,8 +27,7 @@
 .v3-quote .project-start { width: 100%; }
 .v3-quote :focus-visible { outline-color: #e3eeff; }
 @media (max-width: 48rem) {
-  .v3-hero::after { background: linear-gradient(95deg,#07152fef,#11294e9e), linear-gradient(0deg,#071b42db,transparent 60%); }
-  .v3-intro,.v3-quote-layout { grid-template-columns: minmax(0,1fr); }
+  .v3-hero-inner,.v3-intro,.v3-quote-layout { grid-template-columns: minmax(0,1fr); }
   .v3-intro > div { grid-row: 1; }
 }
 @media (max-width: 32rem) {
