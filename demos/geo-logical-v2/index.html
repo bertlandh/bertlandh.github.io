@@ -9,10 +9,11 @@
   <link rel="icon" type="image/png" href="assets/logo.png">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="fielddesk.css?v=blue-glass">
-  <link rel="stylesheet" href="site-shell.css?v=floating">
+  <link rel="stylesheet" href="site-shell.css?v=quarry">
   <script src="site-shell.js?v=floating" defer></script>
   <script src="logo-motion.js" defer></script>
   <script src="scroll-motion.js" defer></script>
+  <link rel="stylesheet" href="service-design.css">
 </head>
 <body>
   <a class="skip button" href="#main">Skip to content</a>
@@ -103,7 +104,7 @@
     </dialog>
   </header>
   <main id="main" tabindex="-1">
-    <section class="project-hero"><div class="hero-contours" aria-hidden="true"></div><div class="wrap project-intro">
+    <section class="project-hero"><img class="hero-quarry" src="assets/quarry.jpg" width="1535" height="863" alt="" fetchpriority="high"><div class="hero-contours" aria-hidden="true"></div><div class="wrap project-intro">
       <p class="eyebrow">Geological &amp; environmental consulting · Jamaica</p>
       <h1>Plan your project<br>from the <em>ground up.</em></h1>
       <p class="project-lead">Find the right support for a site, permit or quarry project and start your quote in a few steps.</p>
@@ -126,8 +127,10 @@
     </div></section>
 
     <section class="explorer-band" aria-labelledby="explorer-heading"><div class="section wrap explorer">
-      <div class="section-heading"><div><h2 id="explorer-heading">What are you working on?</h2><p>Explore the work that fits your project.</p></div><a href="services.html">Full service directory <span aria-hidden="true">↗</span></a></div>
       <div class="explorer-layout">
+        <div class="explorer-content">
+          <h2 id="explorer-heading">What are you working on?</h2>
+          <p class="explorer-lead">Explore the work that fits your project.</p>
         <div class="topics" data-reveal>
           <details id="assessing" name="projects" open>
             <summary>Assessing a site</summary>
@@ -148,7 +151,9 @@
             <a href="aggregate.html">Aggregate export quality control <span aria-hidden="true">↗</span></a>
           </details>
         </div>
-        <figure class="site-image" data-reveal><img src="assets/quarry.jpg" alt="Terraced quarry with machinery working on the benches" width="1535" height="1024" loading="lazy"><figcaption><a href="aggregate.html">Aggregate export quality control <span aria-hidden="true">↗</span></a></figcaption></figure>
+          <a class="explorer-directory" href="services.html">Full service directory <span aria-hidden="true">↗</span></a>
+        </div>
+        <figure class="site-image" data-reveal><img src="assets/quarry.jpg" alt="Terraced quarry with machinery working on the benches" width="1535" height="863" loading="lazy"><figcaption><a href="aggregate.html">Quarry and aggregate projects <span aria-hidden="true">↗</span></a></figcaption></figure>
       </div>
     </div></section>
 

@@ -9,7 +9,7 @@ html { --header-space: 5.6rem; scroll-padding-top: calc(var(--header-space) + .6
   border: 0;
   pointer-events: none;
 }
-body:has(.project-hero) .site-header { margin-bottom: calc(0px - var(--header-space)); }
+body:has(.project-hero, .service-hero, .directory-hero) .site-header { margin-bottom: calc(0px - var(--header-space)); }
 body:has(.project-hero) .project-intro { padding-top: calc(var(--header-space) + clamp(2.6rem,6vw,5.7rem)); }
 .header-inner {
   position: relative;
@@ -20,19 +20,18 @@ body:has(.project-hero) .project-intro { padding-top: calc(var(--header-space) +
   min-height: 0;
   height: 4.15rem;
   padding: 0 clamp(.8rem,2vw,1.65rem);
-  border: 1px solid #bdd1ee;
+  border: 0;
   border-radius: 1.15rem;
   background: #edf5ff;
   box-shadow: 0 9px 32px #061b4b19;
   pointer-events: auto;
 }
-body:has(.project-hero) .site-header:not(.is-scrolled) .header-inner {
+body:has(.project-hero, .service-hero, .directory-hero) .site-header:not(.is-scrolled) .header-inner {
   background: #142d63;
-  border-color: #a9c8ff60;
   box-shadow: none;
   color: white;
 }
-body:has(.project-hero) .site-header:not(.is-scrolled) .brand { color: white; }
+body:has(.project-hero, .service-hero, .directory-hero) .site-header:not(.is-scrolled) .brand { color: white; }
 .header-inner .brand { flex: 0 0 auto; }
 .header-inner .brand img { width: 36px; height: 38px; background: #f3f8ff; border-radius: .4rem; padding: .15rem; }
 .header-inner .brand span { white-space: nowrap; }
@@ -43,7 +42,7 @@ body:has(.project-hero) .site-header:not(.is-scrolled) .brand { color: white; }
   box-shadow: 0 13px 36px #04163638;
 }
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  body:has(.project-hero) .site-header:not(.is-scrolled) .header-inner {
+  body:has(.project-hero, .service-hero, .directory-hero) .site-header:not(.is-scrolled) .header-inner {
     background: #162b5a70;
     -webkit-backdrop-filter: blur(14px);
     backdrop-filter: blur(14px);
