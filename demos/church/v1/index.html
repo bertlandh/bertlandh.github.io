@@ -2,50 +2,57 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="A church website concept with a welcome video, community calendar and WhatsApp contact.">
-<title>Common Grace Church</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brentwood Church of the Nazarene | Brentwood, NY</title>
+<meta name="description" content="Visit Brentwood Church of the Nazarene at 58 Madison Avenue, Brentwood, NY. Sunday worship begins at 11:30 a.m. Eastern Time.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Brentwood Church of the Nazarene">
+<meta property="og:description" content="A multicultural Christian church in Brentwood, NY. Join us Sundays at 11:30 a.m. Eastern Time.">
+<meta name="robots" content="noindex">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="brentwood.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Church","name":"Brentwood Church of the Nazarene","address":{"@type":"PostalAddress","streetAddress":"58 Madison Avenue","addressLocality":"Brentwood","addressRegion":"NY","postalCode":"11717","addressCountry":"US"},"telephone":"+1-631-273-5207","email":"brentwoodchurchmedia@gmail.com","parentOrganization":{"@type":"Organization","name":"Metro New York District Church of the Nazarene"}}
+</script>
+<script src="content.js" defer></script>
 <script src="site.js" defer></script>
+<script src="hero.js" defer></script>
 </head>
-<body>
+<body class="church-site home-page">
 <a class="skip" href="#main">Skip to content</a>
-<header class="header">
-  <a class="brand" href="#home"><span aria-hidden="true" class="mark">✦</span>Common Grace<span class="brand-end"> Church</span></a>
-  <nav aria-label="Main navigation"><a href="#events">Events</a><a class="visit-link" href="#visit">Plan a visit</a></nav>
+<header class="header church-header">
+<a class="brand" href="index.html"><span class="mark" aria-hidden="true">✦</span><span>Brentwood Church<small>of the Nazarene</small></span></a>
+<nav aria-label="Main navigation"><a href="about.html">About</a><a href="worship.html">Worship</a><a href="events.html">Events</a><a href="giving.html">Giving</a><a class="visit-link" href="visit.html">Plan a visit</a></nav>
 </header>
-<main id="main">
-  <section class="hero" id="home" aria-labelledby="welcome">
-    <img class="hero-image" src="assets/glide-worship.jpg" alt="" fetchpriority="high">
-    <div class="hero-video" id="hero-video" aria-hidden="true"></div>
-    <div class="hero-content"><h1 id="welcome">There’s a place<br>for you here.</h1><p>Come worship with us and find community throughout the week.</p>
-    <div class="actions"><a class="button warm play" id="play-welcome" href="https://www.youtube.com/watch?v=cc_vMGdNrJQ">Watch with sound</a><a class="button outline" href="#events">Explore events</a><button class="button outline" id="toggle-hero-video" type="button" hidden>Pause video</button></div>
-    <p class="media-credit">Preview video by <a href="https://www.youtube.com/watch?v=cc_vMGdNrJQ">Mosaic Church, Charlotte, NC</a></p></div>
-  </section>
-  <section class="wrap events" id="events" aria-labelledby="events-title">
-    <div class="events-intro"><p class="label">What’s happening</p><h2 id="events-title">Life together.</h2><p>Explore worship, Bible study, and ways to serve. Dates and times are for the preview.</p></div>
-    <div class="featured" id="featured" aria-label="Upcoming events"></div>
-    <div class="event-layout">
-      <div class="calendar">
-        <div class="month-header"><button id="previous" aria-label="Previous month">‹</button><h3 id="month" aria-live="polite"></h3><button id="next" aria-label="Next month">›</button></div>
-        <table aria-labelledby="month"><thead><tr><th scope="col"><abbr title="Sunday">Su</abbr></th><th scope="col"><abbr title="Monday">Mo</abbr></th><th scope="col"><abbr title="Tuesday">Tu</abbr></th><th scope="col"><abbr title="Wednesday">We</abbr></th><th scope="col"><abbr title="Thursday">Th</abbr></th><th scope="col"><abbr title="Friday">Fr</abbr></th><th scope="col"><abbr title="Saturday">Sa</abbr></th></tr></thead><tbody id="days"></tbody></table>
-        <button class="text-button" id="all-events">Show all events this month</button>
-      </div>
-      <div class="schedule"><h3 id="schedule-title">This month</h3><div id="event-list" aria-live="polite"></div></div>
-    </div>
-  </section>
-  <section class="visit wrap" id="visit" aria-labelledby="visit-title">
-    <div><p class="label">Your first visit</p><h2 id="visit-title">See you Sunday.</h2></div>
-    <div><p>Expect worship, a message, and time to get to know each other. If you’re coming with children or need help planning your visit, reach out before you come.</p><p class="note">Concept website. Service times and location will be added once confirmed.</p></div>
-  </section>
+<main id="main" tabindex="-1">
+<section class="hero" id="home" aria-labelledby="welcome">
+  <img class="hero-image" src="assets/glide-worship.jpg" alt="" fetchpriority="high">
+  <div class="hero-video" id="hero-video" aria-hidden="true"></div>
+  <div class="hero-content">
+    <p class="label">Brentwood, New York</p>
+    <h1 id="welcome">Welcome to<br>Brentwood Church</h1>
+    <p>Church of the Nazarene · Sunday worship at <span data-sunday-time>11:30 a.m.</span> Eastern Time</p>
+    <div class="actions"><a class="button warm" href="visit.html">Plan a visit</a><a class="button outline" id="play-welcome" href="https://www.youtube.com/watch?v=cc_vMGdNrJQ">Watch with sound</a><button class="button outline" id="toggle-hero-video" type="button" hidden>Pause video</button></div>
+    <p class="media-credit">Preview footage from <a href="https://www.youtube.com/watch?v=cc_vMGdNrJQ">Mosaic Church, Charlotte</a></p>
+  </div>
+</section>
+<section class="wrap church-section home-next">
+  <h2>This week at Brentwood</h2><p id="next-service" class="next-service" hidden></p>
+  <p>58 Madison Avenue · Brentwood, NY 11717</p>
+  <div class="schedule-grid" id="home-schedule"></div>
+  <p><a href="worship.html">See the weekly schedule</a> · <a href="events.html">Open the calendar</a></p>
+</section>
+<section class="mission" id="mission"><div class="wrap church-section"><h2>Our mission</h2><p>We are people of God, committed to loving God, loving people, growing together and making Christlike disciples in the nations.</p><a href="about.html">Get to know Brentwood</a></div></section>
+<div id="home-featured" class="wrap"></div>
 </main>
-<footer class="footer"><div class="wrap"><a class="brand" href="#main"><span class="mark" aria-hidden="true">✦</span> Common Grace Church</a><p>Hero photo <a href="https://commons.wikimedia.org/wiki/File:2023_Martin_Luther_King_Jr_Day_Celebration_at_Glide_Memorial_Church.jpg">Glide Memorial Church, San Francisco, by Mmrohrer15</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · cropped to fit</p></div></footer>
+<footer class="footer"><div class="wrap"><div><a class="brand" href="index.html">Brentwood Church of the Nazarene</a><p>Metro New York District Church of the Nazarene</p></div><address>58 Madison Avenue · Brentwood, NY 11717<br><a href="tel:+16312735207">(631) 273-5207</a><br><a href="mailto:brentwoodchurchmedia@gmail.com">brentwoodchurchmedia@gmail.com</a></address></div></footer>
+<p class="photo-credit">Preview photo: <a href="https://commons.wikimedia.org/wiki/File:2023_Martin_Luther_King_Jr_Day_Celebration_at_Glide_Memorial_Church.jpg">Glide Memorial Church, by Mmrohrer15</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · cropped to fit</p>
 <a class="whatsapp" id="whatsapp" href="#contact-dialog" aria-label="Contact the church on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.5 11.7a8.4 8.4 0 0 1-12.4 7.4l-4.5 1.2 1.2-4.3a8.4 8.4 0 1 1 15.7-4.3Z"/><path d="M9 8c-.9 0-1.4.8-1 1.9.7 2 2.5 3.8 4.5 4.6 1.1.4 2 .2 2.1-.7l.2-.8-2-.9-.8.8a6 6 0 0 1-2.1-2.1l.6-.8-.8-2Z"/></svg>WhatsApp</a>
-<dialog id="contact-dialog" aria-labelledby="contact-title"><form method="dialog"><button class="close" aria-label="Close" autofocus>×</button></form><h2 id="contact-title">Reach us on WhatsApp</h2><p>The church’s number is pending. Once it’s added, this button will open a chat with the church.</p></dialog>
+<dialog id="contact-dialog" aria-labelledby="contact-title"><form method="dialog"><button class="close" aria-label="Close" autofocus>×</button></form><h2 id="contact-title">Reach us on WhatsApp</h2><p>Brentwood’s WhatsApp number is pending. You can <a href="tel:+16312735207">call the church at (631) 273-5207</a>.</p></dialog>
+<p id="copy-status" class="sr-only" role="status"></p>
 <dialog id="video-dialog" aria-labelledby="video-title">
   <div class="player-bar"><h2 id="video-title">Welcome to Mosaic Church</h2><form method="dialog"><button autofocus class="player-close" aria-label="Close video">×</button></form></div>
   <div id="player"></div>
   <a class="youtube-link" href="https://www.youtube.com/watch?v=cc_vMGdNrJQ" target="_blank" rel="noopener">Open on YouTube</a>
 </dialog>
-</body>
-</html>
+</body></html>
